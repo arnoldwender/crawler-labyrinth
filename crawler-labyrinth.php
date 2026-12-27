@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name:       Crawler Labyrinth
- * Plugin URI:        https://github.com/arnoldwender/crawler-labyrinth
+ * Plugin URI:        https://arnoldwender.com/wordpress-plugins/crawler-labyrinth/
  * Description:       Local deterministic crawler tarpit and RFC 9309 robots.txt honeypot with hybrid HTTP 429/403 quarantine, HMAC-chained audit logging, and privacy-preserving daily IP digests.
- * Version:           1.1.1
+ * Version:           1.1.2
  * Requires at least: 6.4
- * Tested up to:      7.1
+ * Tested up to:      7.2
  * Requires PHP:      8.2
  * Author:            Arnold Wender
  * Author URI:        https://arnoldwender.com
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'CRAWLER_LABYRINTH_VERSION', '1.1.1' );
+define( 'CRAWLER_LABYRINTH_VERSION', '1.1.2' );
 define( 'CRAWLER_LABYRINTH_FILE', __FILE__ );
 define( 'CRAWLER_LABYRINTH_PATH', plugin_dir_path( __FILE__ ) );
 define( 'CRAWLER_LABYRINTH_URL', plugin_dir_url( __FILE__ ) );
