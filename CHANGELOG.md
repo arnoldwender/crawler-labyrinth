@@ -4,6 +4,13 @@ All notable changes to **Crawler Labyrinth** are documented in this file followi
 
 ---
 
+## [1.1.2] - 2026-12-27
+
+### Changed
+- Verified compatibility with WordPress `7.2` (`Tested up to: 7.2`) and Plugin Check `2.2.0`.
+- Updated WordPress.org submission metadata (`readme.txt` sections, `.distignore`, and `.wordpress-org/` assets).
+- Added `.wordpress-org/` icons, banners, screenshots, and Playground blueprint; pointed `Plugin URI` to `https://arnoldwender.com/wordpress-plugins/crawler-labyrinth/`.
+
 ## [1.1.1] - 2026-11-24
 
 ### Fixed

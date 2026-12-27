@@ -2,9 +2,9 @@
 Contributors: arnoldwender
 Tags: security, robots, honeypot, crawler, tarpit
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.1.1
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -53,6 +53,10 @@ No. This plugin is provided with zero support (`0` support). Private inquiries v
 3. Decoy & robots.txt Preview tab inspecting generated synthetic HTML5 entries and multi-group Disallow injection.
 
 == Changelog ==
+
+= 1.1.2 =
+* WordPress.org submission readiness: verified with WordPress 7.2 and Plugin Check 2.2.0.
+* Added `.wordpress-org/` visual assets and Playground blueprint; updated Plugin URI.
 
 = 1.1.1 =
 * Hot-path optimization (`TrapRouter`): short-circuits normal human requests before secret reads, HMAC digests, or transient queries when no active quarantines exist (or in `observe` mode).

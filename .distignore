@@ -11,3 +11,11 @@ CODE_OF_CONDUCT.md
 SECURITY.md
 SUPPORT.md
 bom.json
+.wordpress-org
+.DS_Store
+.claude
+.remember
+versionen
+versionen/
+*.zip
+*.log

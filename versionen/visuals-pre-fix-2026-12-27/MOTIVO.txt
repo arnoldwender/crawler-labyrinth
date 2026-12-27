@@ -1,0 +1,1 @@
+Fixed missing fill=none on icon SVG path and REST Endpoints count 4 -> 3.
