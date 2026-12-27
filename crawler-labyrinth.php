@@ -5,7 +5,6 @@
  * Description:       Local deterministic crawler tarpit and RFC 9309 robots.txt honeypot with hybrid HTTP 429/403 quarantine, HMAC-chained audit logging, and privacy-preserving daily IP digests.
  * Version:           1.1.2
  * Requires at least: 6.4
- * Tested up to:      7.2
  * Requires PHP:      8.2
  * Author:            Arnold Wender
  * Author URI:        https://arnoldwender.com
