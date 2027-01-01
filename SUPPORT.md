@@ -20,6 +20,8 @@ This repository is shared as open-source code as-is. **No technical support, ins
 - **Do not** email the author, use contact forms on `arnoldwender.com`, or send private/direct messages on any social platform or chat service regarding this plugin.
 - Private bug reports, troubleshooting requests, and feature requests sent outside GitHub are **never answered**.
 
+- **Legal / Directory Ownership Verification Only:** Arnold Wender — https://arnoldwender.com · `mail@arnoldwender.com` (do **not** use this address for technical support, bug reports, installation help, or feature requests; emails seeking support are not answered).
+
 ---
 
 ## 3. Public Bug Reports on GitHub Only

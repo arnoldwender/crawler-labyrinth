@@ -4,7 +4,7 @@ Tags: security, robots, honeypot, crawler, tarpit
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.1.2
+Stable tag: 1.1.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,8 @@ Crawler Labyrinth defends WordPress sites against automated scrapers that ignore
 5. **Tamper-Evident Audit Chain & Privacy:** Hits are logged to `{prefix}crawler_labyrinth_hits` using daily rotating keyed HMAC-SHA256 IP digests (raw IPs are never persisted) chained with `prev_hash` / `row_hash`. Scheduled daily retention redacts expired `user_agent_excerpt` fields while keeping chain verification intact.
 
 **No Support & Zero Liability ("AS IS"):** This plugin comes with **zero support** and **no private support**. Do not contact the author privately via email, `arnoldwender.com`, or direct messages. Reproducible bugs must be reported exclusively at `https://github.com/arnoldwender/crawler-labyrinth/issues` (with no guaranteed response or fix). You install and run this code strictly at your own risk; under GPLv2+ Sections 11-12 it is provided **"AS IS"** without warranty, and the author assumes **zero responsibility or liability** for any damages, downtime, false positives, or crawler/indexing outcomes.
+
+**Author & Domain Ownership:** Arnold Wender — https://arnoldwender.com (directory/legal ownership contact: mail@arnoldwender.com; no technical or private support is provided via email).
 
 == Installation ==
 
@@ -53,6 +55,9 @@ No. This plugin is provided with zero support (`0` support). Private inquiries v
 3. Decoy & robots.txt Preview tab inspecting generated synthetic HTML5 entries and multi-group Disallow injection.
 
 == Changelog ==
+
+= 1.1.3 =
+* Added author and domain ownership contact metadata (mail@arnoldwender.com) in plugin docblock, CycloneDX SBOM, and documentation.
 
 = 1.1.2 =
 * WordPress.org submission readiness: verified with WordPress 7.2 and Plugin Check 2.2.0.

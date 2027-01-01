@@ -17,7 +17,7 @@
 
 | Field | Value |
 | --- | --- |
-| **Author** | [Arnold Wender](https://arnoldwender.com) |
+| **Author** | [Arnold Wender](https://arnoldwender.com) (`mail@arnoldwender.com` — ownership contact only; zero support) |
 | **Repository** | [github.com/arnoldwender/crawler-labyrinth](https://github.com/arnoldwender/crawler-labyrinth) |
 | **Companion Astro Package** | [arnoldwender/astro-crawler-labyrinth](https://github.com/arnoldwender/astro-crawler-labyrinth) |
 | **Companion JS Core (npm)** | [arnoldwender/crawler-labyrinth-js](https://github.com/arnoldwender/crawler-labyrinth-js) |
