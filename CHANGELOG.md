@@ -4,6 +4,11 @@ All notable changes to **Crawler Labyrinth** are documented in this file followi
 
 ---
 
+## [1.1.3] - 2027-01-01
+
+### Changed
+- Added author and domain ownership contact metadata (`mail@arnoldwender.com`) in plugin docblock, CycloneDX SBOM, and documentation.
+
 ## [1.1.2] - 2026-12-27
 
 ### Changed
