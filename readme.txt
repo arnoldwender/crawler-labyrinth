@@ -4,7 +4,7 @@ Tags: security, robots, honeypot, crawler, tarpit
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,6 +55,10 @@ No. This plugin is provided with zero support (`0` support). Private inquiries v
 3. Decoy & robots.txt Preview tab inspecting generated synthetic HTML5 entries and multi-group Disallow injection.
 
 == Changelog ==
+
+= 1.1.4 =
+* Replaced 3 empty form `action=""` attributes in `AdminDashboard.php` with explicit escaped `admin_url()` endpoints (`C-4`).
+* Added optional dedicated `WM_AUDIT_SIGNING_KEY` support, deterministic 16-hex key identifier (`kid`), and monotonic dual legacy verification (`P3-06`).
 
 = 1.1.3 =
 * Added author and domain ownership contact metadata (mail@arnoldwender.com) in plugin docblock, CycloneDX SBOM, and documentation.

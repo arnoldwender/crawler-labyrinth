@@ -12,7 +12,7 @@ return [
 	[
 		'TokenSigner::verify stops using constant-time hash_equals()',
 		[
-			[ 'includes/Security/TokenSigner.php', 'if ( ! hash_equals( $expected, $actual ) ) {', 'if ( $expected !== $actual ) {' ],
+			[ 'includes/Security/TokenSigner.php', "\t\t\$valid    = hash_equals( \$expected, \$actual );", "\t\t\$valid    = ( \$expected === \$actual );" ],
 		],
 	],
 	[

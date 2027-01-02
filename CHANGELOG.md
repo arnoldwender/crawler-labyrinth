@@ -4,6 +4,12 @@ All notable changes to **Crawler Labyrinth** are documented in this file followi
 
 ---
 
+## [1.1.4] - 2027-01-02
+
+### Changed
+- Replaced 3 empty form `action=""` attributes in `AdminDashboard.php` with explicit escaped `admin_url()` endpoints (`C-4`).
+- Added optional dedicated `WM_AUDIT_SIGNING_KEY` support, deterministic 16-hex key identifier (`kid`), and monotonic dual legacy verification (`P3-06`).
+
 ## [1.1.3] - 2027-01-01
 
 ### Changed

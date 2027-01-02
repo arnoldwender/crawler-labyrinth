@@ -143,7 +143,7 @@ final class HitLogger {
 		}
 
 		$table     = self::table_name();
-		$secret    = TokenSigner::ensure_secret();
+		$secret    = TokenSigner::active_secret();
 		$timestamp = $created_at ?? gmdate( 'Y-m-d H:i:s' );
 		$clean_ua  = sanitize_text_field( $user_agent_excerpt );
 		$excerpt   = function_exists( 'mb_substr' ) ? mb_substr( $clean_ua, 0, 191, 'UTF-8' ) : substr( $clean_ua, 0, 191 );
@@ -225,7 +225,11 @@ final class HitLogger {
 		}
 
 		$table              = self::table_name();
-		$secret             = TokenSigner::ensure_secret();
+		$key_source         = TokenSigner::signing_key_source();
+		$kid                = TokenSigner::key_id();
+		$secret             = TokenSigner::active_secret();
+		$legacy_secret      = TokenSigner::legacy_secret();
+		$seen_dedicated     = false;
 		$batch_size         = 500;
 		$last_id            = 0;
 		$expected_prev      = str_repeat( '0', 64 );
@@ -251,6 +255,8 @@ final class HitLogger {
 						'total_verified' => $verified_count,
 						'broken_at_id'   => $id,
 						'error_reason'   => sprintf( 'Broken prev_hash linkage at row #%d.', $id ),
+						'key_source'     => $key_source,
+						'kid'            => $kid,
 					];
 				}
 
@@ -258,6 +264,7 @@ final class HitLogger {
 				$excerpt = (string) ( $row->user_agent_excerpt ?? '' );
 
 				if ( self::REDACTED_MARKER === $excerpt && self::RETENTION_ACTION !== $action ) {
+					$row_secret = ( 'wp-config-dedicated' === $key_source && ! $seen_dedicated ) ? $legacy_secret : $secret;
 					$pending_redacted[ (string) $id ] = self::compute_residual_hash(
 						(string) ( $row->created_at ?? '' ),
 						(string) ( $row->ip_digest ?? '' ),
@@ -266,14 +273,14 @@ final class HitLogger {
 						$action,
 						(string) ( $row->meta_json ?? '{}' ),
 						(string) ( $row->prev_hash ?? '' ),
-						$secret
+						$row_secret
 					);
 					$expected_prev                    = (string) ( $row->row_hash ?? '' );
 					++$verified_count;
 					continue;
 				}
 
-				$expected_hash = self::compute_full_hash(
+				$expected_hash  = self::compute_full_hash(
 					(string) ( $row->created_at ?? '' ),
 					(string) ( $row->ip_digest ?? '' ),
 					(string) ( $row->ua_digest ?? '' ),
@@ -284,13 +291,33 @@ final class HitLogger {
 					(string) ( $row->prev_hash ?? '' ),
 					$secret
 				);
+				$matches_active = hash_equals( $expected_hash, (string) ( $row->row_hash ?? '' ) );
+				$matches_legacy = false;
+				if ( $matches_active && 'wp-config-dedicated' === $key_source ) {
+					$seen_dedicated = true;
+				} elseif ( ! $matches_active && 'wp-config-dedicated' === $key_source && ! $seen_dedicated ) {
+					$legacy_hash    = self::compute_full_hash(
+						(string) ( $row->created_at ?? '' ),
+						(string) ( $row->ip_digest ?? '' ),
+						(string) ( $row->ua_digest ?? '' ),
+						$excerpt,
+						(string) ( $row->route_token ?? '' ),
+						$action,
+						(string) ( $row->meta_json ?? '{}' ),
+						(string) ( $row->prev_hash ?? '' ),
+						$legacy_secret
+					);
+					$matches_legacy = hash_equals( $legacy_hash, (string) ( $row->row_hash ?? '' ) );
+				}
 
-				if ( ! hash_equals( $expected_hash, (string) ( $row->row_hash ?? '' ) ) ) {
+				if ( ! $matches_active && ! $matches_legacy ) {
 					return [
 						'valid'          => false,
 						'total_verified' => $verified_count,
 						'broken_at_id'   => $id,
 						'error_reason'   => sprintf( 'Row hash mismatch at row #%d.', $id ),
+						'key_source'     => $key_source,
+						'kid'            => $kid,
 					];
 				}
 
@@ -354,6 +381,8 @@ final class HitLogger {
 			'total_verified' => $verified_count,
 			'broken_at_id'   => null,
 			'error_reason'   => '',
+			'key_source'     => $key_source,
+			'kid'            => $kid,
 		];
 	}
 
@@ -377,7 +406,7 @@ final class HitLogger {
 		$day_seconds = defined( 'DAY_IN_SECONDS' ) ? (int) DAY_IN_SECONDS : 86400;
 		$cutoff      = gmdate( 'Y-m-d H:i:s', time() - ( $days * $day_seconds ) );
 		$table       = self::table_name();
-		$secret      = TokenSigner::ensure_secret();
+		$secret      = TokenSigner::active_secret();
 
 		$batch_limit      = 200;
 		$max_batches      = 50;

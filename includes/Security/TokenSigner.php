@@ -50,6 +50,52 @@ final class TokenSigner {
 		return $generated;
 	}
 
+	/** Placeholder phrase shipped by wp-config-sample.php; never accepted as a dedicated signing key. */
+	private const PLACEHOLDER_KEY = 'put your unique phrase here';
+
+	/**
+	 * Source of the active signing secret.
+	 *
+	 * @return string 'wp-config-dedicated' or 'database'.
+	 */
+	public static function signing_key_source(): string {
+		if ( defined( 'WM_AUDIT_SIGNING_KEY' ) ) {
+			$dedicated = trim( (string) constant( 'WM_AUDIT_SIGNING_KEY' ) );
+			if ( '' !== $dedicated && self::PLACEHOLDER_KEY !== $dedicated ) {
+				return 'wp-config-dedicated';
+			}
+		}
+		return 'database';
+	}
+
+	/**
+	 * Active signing secret: WM_AUDIT_SIGNING_KEY when configured, else the DB-persisted secret.
+	 */
+	public static function active_secret(): string {
+		if ( 'wp-config-dedicated' === self::signing_key_source() ) {
+			return trim( (string) constant( 'WM_AUDIT_SIGNING_KEY' ) );
+		}
+		return self::ensure_secret();
+	}
+
+	/**
+	 * Legacy DB-persisted secret for monotonic dual verification after WM_AUDIT_SIGNING_KEY rotation.
+	 */
+	public static function legacy_secret(): string {
+		$stored = get_option( self::SECRET_OPTION, '' );
+		if ( is_string( $stored ) && 1 === preg_match( '/^[a-f0-9]{64}$/', $stored ) ) {
+			return $stored;
+		}
+		return self::ensure_secret();
+	}
+
+	/**
+	 * Deterministic 16-hex identifier of the active signing key.
+	 */
+	public static function key_id(): string {
+		return substr( hash_hmac( 'sha256', 'crawler-labyrinth|kid', self::active_secret() ), 0, 16 );
+	}
+
 	/**
 	 * Sign a trap navigation token: `<depth>-<seed>-<hmac16>`.
 	 */
@@ -63,7 +109,7 @@ final class TokenSigner {
 		}
 		$clean_seed = substr( $clean_seed, 0, 24 );
 
-		$key = $secret ?? self::ensure_secret();
+		$key = $secret ?? self::active_secret();
 		$mac = substr( hash_hmac( 'sha256', $clamped_depth . '|' . $clean_seed, $key ), 0, 16 );
 		return $clamped_depth . '-' . $clean_seed . '-' . $mac;
 	}
@@ -85,10 +131,15 @@ final class TokenSigner {
 
 		$seed     = $matches[2];
 		$actual   = $matches[3];
-		$key      = $secret ?? self::ensure_secret();
+		$key      = $secret ?? self::active_secret();
 		$expected = substr( hash_hmac( 'sha256', $depth . '|' . $seed, $key ), 0, 16 );
+		$valid    = hash_equals( $expected, $actual );
+		if ( ! $valid && null === $secret && 'wp-config-dedicated' === self::signing_key_source() ) {
+			$legacy_expected = substr( hash_hmac( 'sha256', $depth . '|' . $seed, self::legacy_secret() ), 0, 16 );
+			$valid           = hash_equals( $legacy_expected, $actual );
+		}
 
-		if ( ! hash_equals( $expected, $actual ) ) {
+		if ( ! $valid ) {
 			return null;
 		}
 
@@ -146,7 +197,7 @@ final class TokenSigner {
 	public static function ip_digest( string $raw_ip, ?string $utc_day = null, ?string $secret = null ): string {
 		$day = $utc_day ?? gmdate( 'Y-m-d' );
 		$ip  = self::normalize_ip( $raw_ip );
-		$key = $secret ?? self::ensure_secret();
+		$key = $secret ?? self::active_secret();
 		return hash_hmac( 'sha256', $ip . '|' . $day, $key );
 	}
 
@@ -154,7 +205,7 @@ final class TokenSigner {
 	 * Compute a keyed digest of the request User-Agent string.
 	 */
 	public static function ua_digest( string $user_agent, ?string $secret = null ): string {
-		$key = $secret ?? self::ensure_secret();
+		$key = $secret ?? self::active_secret();
 		return hash_hmac( 'sha256', $user_agent, $key );
 	}
 
