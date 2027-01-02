@@ -505,7 +505,7 @@ final class AdminDashboard {
 					</div>
 					<?php endif; ?>
 
-					<form method="post" action="">
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=crawler-labyrinth&tab=logs' ) ); ?>">
 						<?php wp_nonce_field( 'crawler_labyrinth_save_action', 'crawler_labyrinth_purge_nonce' ); ?>
 						<input type="hidden" name="crawler_labyrinth_form" value="purge_now" />
 						<button type="submit" class="cl-btn cl-btn-secondary">
@@ -516,7 +516,7 @@ final class AdminDashboard {
 
 				<div class="cl-card">
 					<h2><?php esc_html_e( 'Data Lifecycle &amp; Uninstall', 'crawler-labyrinth' ); ?></h2>
-					<form method="post" action="">
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=crawler-labyrinth&tab=logs' ) ); ?>">
 						<?php wp_nonce_field( 'crawler_labyrinth_save_action', 'crawler_labyrinth_lifecycle_nonce' ); ?>
 						<input type="hidden" name="crawler_labyrinth_form" value="lifecycle" />
 						<fieldset class="cl-fieldset">
@@ -539,7 +539,7 @@ final class AdminDashboard {
 			<section aria-labelledby="cl-settings-heading">
 				<div class="cl-card">
 					<h2 id="cl-settings-heading"><?php esc_html_e( 'Crawler Labyrinth &amp; Quarantine Configuration', 'crawler-labyrinth' ); ?></h2>
-					<form method="post" action="">
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin.php?page=crawler-labyrinth&tab=settings' ) ); ?>">
 						<?php wp_nonce_field( 'crawler_labyrinth_save_action', 'crawler_labyrinth_save_nonce' ); ?>
 						<input type="hidden" name="crawler_labyrinth_form" value="settings" />
 

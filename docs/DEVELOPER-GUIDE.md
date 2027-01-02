@@ -130,3 +130,15 @@ When modifying translatable strings in PHP, regenerate and verify `languages/cra
 wp i18n make-pot . languages/crawler-labyrinth.pot --domain=crawler-labyrinth --exclude=tests,vendor,node_modules,dist,build,.git --skip-audit
 php tests/test-pot-freshness.php
 ```
+
+## Dedicated Audit Signing Key (`WM_AUDIT_SIGNING_KEY`)
+
+To decouple HMAC audit-chain signatures from WordPress `AUTH_KEY` / salts (and survive salt rotation or site migration cleanly), define an optional secret constant in `wp-config.php`:
+
+```php
+define( 'WM_AUDIT_SIGNING_KEY', 'replace-with-at-least-32-random-bytes-hex' );
+```
+
+- **Key source:** `signing_key_source()` reports `'wp-config-dedicated'` when `WM_AUDIT_SIGNING_KEY` is non-empty and not the `wp-config-sample.php` placeholder (`'put your unique phrase here'`). When unset, existing behavior is preserved (`'database'`).
+- **Key identifier (`kid`):** `key_id()` returns a deterministic 16-character lowercase hex HMAC fingerprint derived from the active signing key without exposing the secret.
+- **Monotonic dual verification:** Historical entries signed with the legacy key continue to verify after enabling `WM_AUDIT_SIGNING_KEY` **only** before the first entry signed with the dedicated key. Once a dedicated-key entry appears in the chain, legacy-key signatures are rejected for all subsequent entries.

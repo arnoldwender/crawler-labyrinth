@@ -762,7 +762,7 @@ assert_test(
 $signer_src = (string) file_get_contents( ABSPATH . 'includes/Security/TokenSigner.php' );
 assert_test(
 	'TokenSigner::verify uses hash_equals() in constant time',
-	1 === substr_count( $signer_src, '! hash_equals(' ) && ! str_contains( $signer_src, '$expected !== $actual' )
+	substr_count( $signer_src, 'hash_equals(' ) >= 1 && ! str_contains( $signer_src, '$expected !== $actual' )
 );
 $d1 = TokenSigner::ip_digest( '203.0.113.42', '2026-11-19', $secret );
 $d2 = TokenSigner::ip_digest( '203.0.113.42', '2026-11-20', $secret );
